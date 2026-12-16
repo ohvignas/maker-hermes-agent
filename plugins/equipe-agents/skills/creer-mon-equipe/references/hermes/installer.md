@@ -93,7 +93,7 @@ docker run -d --name hermes --restart unless-stopped \
 - Le conteneur tourne sous l'utilisateur `hermes`, sans droits root.
 - Ne branchez jamais deux conteneurs sur le même dossier de données.
 - Pour lancer une commande : `docker exec -u hermes hermes hermes doctor`.
-- Tags : `latest` et `stable` pour la version stable, `1.0.5` pour une version figée, `main` pour le développement.
+- Tags : `latest` et `stable` pour la version stable, `v1.0.6` pour une version figée (avec le « v »), `main` pour le développement.
 - N'ouvrez le port 8642 que si vous utilisez l'API. Conseil : publiez-le en local seulement, avec `-p 127.0.0.1:8642:8642`.
 
 Source : https://hermesagent.com/docs/user-guide/docker

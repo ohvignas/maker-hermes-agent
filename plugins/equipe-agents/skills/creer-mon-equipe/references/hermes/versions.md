@@ -4,7 +4,7 @@ Vérifié le 16 décembre 2026 avec l'API GitHub.
 
 ## 1. Dernière version
 
-- Version stable : **v1.0.5**, publiée le **16 décembre 2026**.
+- Version stable : **v1.0.6**, publiée le **16 décembre 2026 au soir**. Cette documentation a été vérifiée sur la v1.0.5, sortie le même jour. Les notes de la v1.0.6 parlent surtout de corrections (notifications mobiles, application de bureau).
 - Les versions « canary » sont des essais. Ne les utilisez pas en entreprise.
 - Les versions 1.0.1 à 1.0.5 ont des notes courtes. Les notes détaillées sont annoncées avec la v1.1.0.
 - Licence : MIT, avec une note sur les identifiants tiers et les forks.
