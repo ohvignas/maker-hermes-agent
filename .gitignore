@@ -1,0 +1,10 @@
+.env
+*.key
+.DS_Store
+__pycache__/
+equipe.json
+!plugins/**/exemples/equipe.json
+carte/
+/agents/
+/prive/
+mon-hermes/

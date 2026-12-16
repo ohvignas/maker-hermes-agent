@@ -1,0 +1,14 @@
+{
+  "name": "maker-hermes-agent",
+  "description": "Créer sa propre équipe d'agents IA avec Hermes : carte, audit, création.",
+  "owner": {
+    "name": "ILLITH"
+  },
+  "plugins": [
+    {
+      "name": "equipe-agents",
+      "source": "./plugins/equipe-agents",
+      "description": "Réfléchis à ton équipe d'agents IA en 6 étapes, vois la carte se dessiner, puis crée tes agents Hermes."
+    }
+  ]
+}

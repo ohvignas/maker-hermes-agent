@@ -1,0 +1,64 @@
+{
+ "projet": "L'équipe IA du salon Lila (exemple inventé)",
+ "but": "Répondre à chaque demande de rendez-vous le jour même.",
+ "etapes_validees": [1, 2, 3, 4, 5],
+ "reflexion": {"activite": "Un salon de coiffure", "premier": "Préparer la réponse aux demandes de rendez-vous", "pourquoi": "Les demandes arrivent pendant les coupes et attendent le soir", "reussite": "Plus aucune demande sans réponse le jour même", "pas_voulu": "Un robot qui répond à la place de la gérante", "direction": "Un seul agent, qui prépare les réponses"},
+ "taches": [
+  {"nom": "Lire les nouvelles demandes", "groupe": "📬 Recevoir", "qui": "agent"},
+  {"nom": "Dire si c'est un client ou une pub", "groupe": "📬 Recevoir", "qui": "agent"},
+  {"nom": "Préparer la réponse", "groupe": "✍️ Répondre", "qui": "agent"},
+  {"nom": "Relire et envoyer", "groupe": "✍️ Répondre", "qui": "moi"},
+  {"nom": "Repérer les demandes sans suite", "groupe": "🔁 Relancer", "qui": "agent"},
+  {"nom": "Décider d'une remise", "groupe": "🔁 Relancer", "qui": "moi"}
+ ],
+ "agents": [{
+  "id": "accueil", "nom": "L'accueil", "emoji": "📬", "mission": "Chaque demande a une réponse prête le jour même",
+  "taches": ["Lire les nouvelles demandes", "Dire si c'est un client ou une pub", "Préparer la réponse", "Repérer les demandes sans suite"],
+  "outils": [
+   {"nom": "Messagerie", "droit": "lecture", "usage": "Lire les demandes reçues", "actions": ["search_threads", "get_thread"]},
+   {"nom": "Messagerie, brouillons", "droit": "écriture", "usage": "Préparer un brouillon", "actions": ["create_draft"]},
+   {"nom": "Agenda", "droit": "lecture", "usage": "Voir les heures libres", "actions": ["list_events"]}
+  ],
+  "skills": [
+   {"nom": "trier-les-demandes", "role": "Dire si c'est un client, un fournisseur ou une pub"},
+   {"nom": "preparer-une-reponse", "role": "Partir du modèle et proposer deux heures libres"}
+  ],
+  "fichiers": [
+   {"nom": "SOUL.md", "role": "Son identité et ses limites"},
+   {"nom": "modeles.md", "role": "Les réponses de départ"}
+  ],
+  "quand": "Quand je lui demande. Plus tard : 9 h et 17 h, du mardi au samedi",
+  "demande": "Prix spécial, plainte, ou info introuvable",
+  "jamais": "Envoyer, supprimer, promettre un prix ou une heure pas libre"
+ }],
+ "je_decide": ["Chaque envoi", "Les remises", "Les plaintes"],
+ "a_voir": [{"question": "Plus tard : répondre aussi sur Instagram ?", "bloque": false}],
+ "chemin": [
+  {"qui": "accueil", "texte": "Il lit la demande"},
+  {"qui": "accueil", "texte": "Il cherche deux heures libres"},
+  {"qui": "accueil", "texte": "Il prépare le brouillon"},
+  {"qui": "moi", "texte": "Je relis et j'envoie"},
+  {"qui": "accueil", "texte": "Il note la date de relance"}
+ ],
+ "declencheurs": ["✉️ Une nouvelle demande arrive", "⏰ Une relance est prévue aujourd'hui"],
+ "stops": ["🔕 La personne ne veut plus de message", "✅ Le rendez-vous est pris"],
+ "cas": [
+  {"nom": "📅 Elle veut un rendez-vous", "signe": "Le message parle d'une date ou d'une coupe", "quand": "Le jour même", "action": "Proposer deux heures libres de l'agenda", "qui": "moi-valide", "modele": "Bonjour {prénom}, je peux vous proposer {heure_1} ou {heure_2}. Laquelle vous va ?", "suite": "Pas de réponse : une relance 2 jours après"},
+  {"nom": "💶 Elle demande un prix", "signe": "Le message contient « prix » ou « combien »", "quand": "Le jour même", "action": "Lire le tarif dans la liste, et répondre", "qui": "moi-valide", "suite": "Relance 2 jours après"},
+  {"nom": "😕 Elle n'est pas contente", "signe": "Elle se plaint d'une prestation", "quand": "Tout de suite", "action": "L'agent prévient la gérante et ne répond pas", "qui": "moi", "suite": "La gérante appelle"},
+  {"nom": "🤐 Elle ne répond pas", "signe": "Aucune réponse 2 jours après notre message", "quand": "Le matin", "action": "Préparer une seule relance", "qui": "moi-valide", "suite": "Toujours rien : on arrête"}
+ ],
+ "cas_reel_teste": "Une demande de coupe reçue un mardi, suivie jusqu'au rendez-vous",
+ "infos": [
+  {"info": "Les prix", "ou": "📊 Tableau des tarifs", "maj": "La gérante", "etat": "ok"},
+  {"info": "Les heures libres", "ou": "📅 Agenda", "maj": "L'équipe", "etat": "ok"},
+  {"info": "Les réponses de départ", "ou": "📁 modeles.md", "maj": "La gérante", "etat": "ok"},
+  {"info": "Les règles d'annulation", "ou": "🌐 Site, page Infos", "maj": "La gérante", "etat": "à vérifier"}
+ ],
+ "audit": [
+  {"cle": "droits", "bloc": "securite", "point": "Trois outils, quatre actions permises", "statut": "ok", "preuve": "Liste relue ensemble"},
+  {"cle": "cles", "bloc": "securite", "point": "Les clés restent sur le serveur", "statut": "ok", "preuve": "Saisies par la gérante dans .env"},
+  {"cle": "sauvegarde", "bloc": "serveur", "point": "Faire une copie de Hermes, gardée ailleurs", "statut": "à régler"},
+  {"cle": "textes-valides", "bloc": "textes", "point": "Relire la relance", "statut": "à régler"}
+ ]
+}
