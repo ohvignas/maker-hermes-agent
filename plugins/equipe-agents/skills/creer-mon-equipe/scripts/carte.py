@@ -96,6 +96,8 @@ def manques(d, n):
             if c.get("qui") not in FAIT: m.append(f"cas « {c.get('nom')} » : l'agent le fait seul, il prépare et tu valides, ou tu t'en occupes ?")
         if not d.get("cas_reel_teste"): m.append("aucun vrai cas n'a encore suivi le schéma du début à la fin")
     if n == 5:
+        moyens = {o.get("nom") for a in agents for o in liste(a, "outils")} | {f.get("nom") for a in agents for f in liste(a, "fichiers")} | {"la demande"}
+        m += [f"« {i.get('info')} » : avec quel outil ou quel fichier l'agent la lit ?" for i in liste(d, "infos") if i.get("lu_avec") not in moyens]
         if not liste(d, "infos"): m.append("aucune info")
         vus = {}
         for i in liste(d, "infos"):
@@ -415,7 +417,7 @@ def verifier_dossier(p, d):
         voulus += ["fichiers/" + f["nom"] for f in liste(a, "fichiers") if f["nom"] != "SOUL.md"]
         for v in voulus:
             q = os.path.join(r, v)
-            if not os.path.isfile(q) or not os.path.getsize(q): m.append(f"{a['id']} : {v}")
+            if not os.path.isfile(q) or os.path.getsize(q) < 20: m.append(f"{a['id']} : {v} est absent ou vide")
         q = os.path.join(r, "config.yaml")
         if os.path.isfile(q):
             t = re.sub(r"(?m)^\s*#.*$", "", open(q, encoding="utf-8").read())
@@ -423,10 +425,15 @@ def verifier_dossier(p, d):
             prevus = {x for o in liste(a, "outils") for x in liste(o, "actions")}
             m += [f"{a['id']} : l'action « {x} » est permise mais absente de la carte" for x in sorted(permis - prevus)]
             m += [f"{a['id']} : l'action « {x} » de la carte manque dans config.yaml" for x in sorted(prevus - permis)]
+            if "A_COMPLETER" in t: m.append(f"{a['id']} : une adresse ou un réglage reste à compléter dans config.yaml")
+            if re.search(r"(?m)^\s+mode:\s*[\"']?(off|false|yolo)\b", t): m.append(f"{a['id']} : les accords sont coupés dans config.yaml (approvals.mode)")
+            if "\t" in t: m.append(f"{a['id']} : une tabulation dans config.yaml. Il faut des espaces")
             if "mcp_servers:" in t:
                 bloc = re.split(r"(?m)^(?=\S)", t.split("mcp_servers:", 1)[1])[0]
                 n = len(re.findall(r"(?m)^  [\w-]+:\s*$", bloc))
                 if n > len(re.findall(r"\binclude:\s*\[", t)): m.append(f"{a['id']} : un connecteur n'a pas sa liste d'actions permises (include)")
+        q = os.path.join(r, "tests.md")
+        if os.path.isfile(q) and len(re.findall(r"(?m)^## Cas", open(q, encoding="utf-8").read())) < 2: m.append(f"{a['id']} : au moins 2 cas dans tests.md (un titre « ## Cas 1 · … » par cas)")
     for base, _, fs in os.walk(b):
         for n in fs:
             q = os.path.join(base, n); nom = os.path.relpath(q, b)
@@ -434,7 +441,7 @@ def verifier_dossier(p, d):
             t = open(q, encoding="utf-8").read()
             if SECRET.search(t): m.append(f"{nom} : on dirait une clé ou un mot de passe. Retire-la")
             if nom.startswith("agents") and n.endswith(".md"):
-                if re.search(r"\[[^\]\n]{3,}\](?!\()|à demander\b", t): m.append(f"{nom} : il reste un trou à remplir")
+                if re.search(r"(?m)\[(?!SILENT\])[^\]\n]{3,}\](?!\()|:\s*à demander\s*$|A_COMPLETER", t): m.append(f"{nom} : il reste un trou à remplir")
             if n == "SKILL.md":
                 if not re.search(rf"(?m)^name:\s*{re.escape(os.path.basename(base))}\s*$", t): m.append(f"{nom} : le champ name doit être {os.path.basename(base)}")
                 e = re.search(r"(?m)^description:\s*(.+)$", t)

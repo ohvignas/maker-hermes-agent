@@ -17,6 +17,7 @@
   "outils": [
    {"nom": "Messagerie", "droit": "lecture", "usage": "Lire les demandes reçues", "actions": ["search_threads", "get_thread"]},
    {"nom": "Messagerie, brouillons", "droit": "écriture", "usage": "Préparer un brouillon", "actions": ["create_draft"]},
+   {"nom": "Tableau des tarifs", "droit": "lecture", "usage": "Lire le prix à jour", "actions": ["get_values"]},
    {"nom": "Agenda", "droit": "lecture", "usage": "Voir les heures libres", "actions": ["list_events"]}
   ],
   "skills": [
@@ -50,13 +51,13 @@
  ],
  "cas_reel_teste": "Une demande de coupe reçue un mardi, suivie jusqu'au rendez-vous",
  "infos": [
-  {"info": "Les prix", "ou": "📊 Tableau des tarifs", "maj": "La gérante", "etat": "ok"},
-  {"info": "Les heures libres", "ou": "📅 Agenda", "maj": "L'équipe", "etat": "ok"},
-  {"info": "Les réponses de départ", "ou": "📁 modeles.md", "maj": "La gérante", "etat": "ok"},
-  {"info": "Les règles d'annulation", "ou": "🌐 Site, page Infos", "maj": "La gérante", "etat": "à vérifier"}
+  {"info": "Les prix", "lu_avec": "Tableau des tarifs", "ou": "📊 Tableau des tarifs", "maj": "La gérante", "etat": "ok"},
+  {"info": "Les heures libres", "lu_avec": "Agenda", "ou": "📅 Agenda", "maj": "L'équipe", "etat": "ok"},
+  {"info": "Les réponses de départ", "lu_avec": "modeles.md", "ou": "📁 modeles.md", "maj": "La gérante", "etat": "ok"},
+  {"info": "Les règles d'annulation", "lu_avec": "modeles.md", "ou": "📁 modeles.md", "maj": "La gérante", "etat": "à vérifier"}
  ],
  "audit": [
-  {"cle": "droits", "bloc": "securite", "point": "Trois outils, quatre actions permises", "statut": "ok", "preuve": "Liste relue ensemble"},
+  {"cle": "droits", "bloc": "securite", "point": "Quatre outils, cinq actions permises", "statut": "ok", "preuve": "Liste relue ensemble"},
   {"cle": "cles", "bloc": "securite", "point": "Les clés restent sur le serveur", "statut": "ok", "preuve": "Saisies par la gérante dans .env"},
   {"cle": "sauvegarde", "bloc": "serveur", "point": "Faire une copie de Hermes, gardée ailleurs", "statut": "à régler"},
   {"cle": "textes-valides", "bloc": "textes", "point": "Relire la relance", "statut": "à régler"}

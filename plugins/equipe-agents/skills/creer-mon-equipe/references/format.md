@@ -17,7 +17,7 @@ Tout se remplit petit à petit. Un champ inconnu reste absent ou vide.
     "id": "secretaire", "nom": "La secrétaire", "emoji": "📬",
     "mission": "Aucun message ne se perd",
     "taches": ["Répondre aux demandes"],
-    "outils": [{ "nom": "Gmail", "droit": "lecture", "usage": "Lire les e-mails reçus", "actions": ["nom_exact_de_l_action"] }],
+    "outils": [{ "nom": "Gmail", "droit": "lecture", "usage": "Lire les e-mails reçus", "connexion": "adresse ou commande du connecteur", "actions": ["nom_exact_de_l_action"] }],
     "skills": [{ "nom": "trier-les-emails", "role": "Dire si c'est un client ou une pub" }],
     "fichiers": [{ "nom": "SOUL.md", "role": "Son identité" }],
     "quand": "Quand je lui demande", "demande": "…", "jamais": "…"
@@ -30,7 +30,7 @@ Tout se remplit petit à petit. Un champ inconnu reste absent ou vide.
   "cas": [{ "nom": "❓ Elle pose une question", "signe": "…", "quand": "…", "action": "…", "qui": "moi-valide", "modele": "…", "suite": "…" }],
   "cas_reel_teste": "Une demande de devis reçue en mars, suivie jusqu'à la réponse",
 
-  "infos": [{ "info": "Les prix", "ou": "📊 Tableau des tarifs", "maj": "Moi, en janvier", "etat": "ok" }],
+  "infos": [{ "info": "Les prix", "ou": "📊 Tableau des tarifs", "lu_avec": "Nom exact de l'outil ou du fichier", "maj": "Moi, en janvier", "etat": "ok" }],
   "audit": [{ "cle": "droits", "bloc": "securite", "point": "La secrétaire lit Gmail, sans envoyer", "statut": "ok", "preuve": "…" }]
 }
 ```
