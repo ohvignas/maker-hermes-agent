@@ -36,6 +36,10 @@ Un bon score de scanner ne prouve pas qu'un skill est sûr. Cisco l'écrit dans 
 | hermes-tenuo | Limiter les actions | À tester |
 | Workspace MCP | Google à plusieurs | À tester |
 | Hermes WebUI | Interface web | À tester |
+| hermes-fleet-apps | Une équipe complète avec un chef | À étudier |
+| botmaker | Un agent qui crée et certifie les autres | À étudier |
+| donna-starter | Un assistant tout fait, 72 skills | À étudier |
+| hermes-profiles | 39 métiers tout faits | À étudier |
 | godmode | Débrider un modèle | À éviter |
 | Anthropic-Cybersecurity-Skills | 800 skills de sécurité | À éviter pour une PME |
 
@@ -208,6 +212,40 @@ Un bon score de scanner ne prouve pas qu'un skill est sûr. Cisco l'écrit dans 
 - **Droits** : lecture de tout `HERMES_HOME`, secrets compris. Écriture pendant une restauration.
 - **Risque** : moyen. Le script lu copie le dossier **sans arrêter Hermes** : la base peut être incohérente. Il faut donc arrêter le conteneur avant.
 - **Verdict** : **à tester**. Bonne base pour apprendre, car les scripts sont courts.
+
+## Équipes d'agents à étudier
+
+Des projets proches du nôtre. Nous en avons repris quatre idées, réécrites dans `skills-hermes/methode/` (voir `CREDITS.md`). Lus le 17/12/2026 : README et quelques SKILL.md, pas le code.
+
+### hermes-fleet-apps (SamueleBassoli)
+
+- **Lien** : [dépôt](https://github.com/SamueleBassoli/hermes-fleet-apps)
+- **Pour quoi** : 7 agents (chef, produit, design, code, contrôle, média, doc) et 2 validations humaines, pour fabriquer de petites applications.
+- **Licence** : MIT. **Mise à jour** : 31/10/2026. **Étoiles** : 50.
+- **Verdict** : **à étudier**. Sa méthode `hermes-agent-factory` est la base de notre `fabriquer-un-agent`.
+
+### botmaker (techjanitor)
+
+- **Lien** : [dépôt](https://github.com/techjanitor/botmaker)
+- **Pour quoi** : un agent dont le seul travail est de créer d'autres agents : entretien, SOUL signé par l'humain, puis premier vrai travail.
+- **Licence** : MIT. **Mise à jour** : 01/09/2026. **Étoiles** : 292.
+- **Risque** : moyen. Il crée des profils et touche à la configuration.
+- **Verdict** : **à étudier**. Base de notre `certifier-un-agent`.
+
+### donna-starter (AtlasOmnia)
+
+- **Lien** : [dépôt](https://github.com/AtlasOmnia/donna-starter)
+- **Pour quoi** : un assistant personnel prêt à l'emploi, 72 skills (Apple, GitHub, notes, santé).
+- **Licence** : MIT. **Mise à jour** : 26/10/2026. **Étoiles** : 144.
+- **Risque** : élevé en installation complète : beaucoup de skills à relire.
+- **Verdict** : **à étudier**, skill par skill. Son `skill-auditor` est la base de notre `noter-un-skill`.
+
+### hermes-profiles (magnus919)
+
+- **Lien** : [dépôt](https://github.com/magnus919/hermes-profiles)
+- **Pour quoi** : 39 SOUL de métiers (direction, marketing, SEO, technique) et 57 skills.
+- **Licence** : MIT. **Mise à jour** : 27/06/2026. **Étoiles** : 347.
+- **Verdict** : **à étudier** pour s'inspirer des SOUL. Surtout des métiers techniques.
 
 ## À éviter
 

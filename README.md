@@ -106,6 +106,22 @@ Des erreurs vues sur de vrais agents en service, pour que tu ne les refasses pas
 
 ---
 
+## 🧰 Les skills pour créer des agents
+
+À mettre dans Hermes, pour qu'il crée lui-même des agents complets :
+
+| Skill | Ce qu'il fait |
+|---|---|
+| [creer-agent](skills-hermes/creer-agent) | Créer un agent pas à pas, à partir d'une vraie tâche réussie |
+| [fabriquer-un-agent](skills-hermes/methode/fabriquer-un-agent) | Un agent léger en 7 étapes |
+| [certifier-un-agent](skills-hermes/methode/certifier-un-agent) | Ton accord sur son SOUL, un premier vrai travail, puis la mise en service |
+| [noter-un-skill](skills-hermes/methode/noter-un-skill) | Noter un skill de A à F avant de le donner à un agent |
+| [passer-le-relais](skills-hermes/methode/passer-le-relais) | Continuer une tâche dans une nouvelle conversation |
+
+[Comment les installer](skills-hermes)
+
+---
+
 ## 📦 Ce qu'il y a dedans
 
 | Dossier | Contenu |
@@ -113,7 +129,7 @@ Des erreurs vues sur de vrais agents en service, pour que tu ne les refasses pas
 | [Le plugin](plugins/equipe-agents) | Tout le parcours guidé |
 | [Doc Hermes](plugins/equipe-agents/skills/creer-mon-equipe/references/hermes) | [Installer](plugins/equipe-agents/skills/creer-mon-equipe/references/hermes/installer.md), [créer un agent](plugins/equipe-agents/skills/creer-mon-equipe/references/hermes/creer-un-agent.md), [sécuriser](plugins/equipe-agents/skills/creer-mon-equipe/references/hermes/securite.md), [poser le verrou](plugins/equipe-agents/skills/creer-mon-equipe/references/hermes/verrou.md), [remplacer un Hermes sur un serveur](plugins/equipe-agents/skills/creer-mon-equipe/references/hermes/serveur-docker.md), [versions et failles](plugins/equipe-agents/skills/creer-mon-equipe/references/hermes/versions.md) |
 | [Communauté](plugins/equipe-agents/skills/creer-mon-equipe/references/communaute) | Bonnes pratiques, incidents et skills trouvés sur les forums et GitHub |
-| [Skill pour Hermes](skills-hermes/creer-agent) | À mettre dans Hermes, pour créer un agent depuis lui |
+| [Skills pour Hermes](skills-hermes) | 5 skills pour qu'Hermes crée lui-même des agents complets |
 
 ---
 
