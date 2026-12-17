@@ -9,9 +9,12 @@ mon-hermes/
   carte.html          la carte, à ouvrir dans un navigateur
   infos.md            où est chaque info à jour
   audit.md            les points vérifiés, avec leur preuve
+  JOURNAL.md          où en est la mise en service, sans clé ni donnée de client
+  verrou/             le verrou et sa liste, écrits par verrou_outils.py
   agents/ID/
     SOUL.md           son identité
     config.yaml       ses connecteurs, ses actions permises, sa sécurité
+    comptes.json      les actions permises d'un compte connecté par Hermes, s'il y en a
     cles.md           le NOM des clés à saisir, jamais leur valeur
     horaires.md       quand il travaille, ou « à la demande »
     tests.md          au moins 2 vrais cas, dont 1 difficile, et le résultat attendu
@@ -24,7 +27,7 @@ mon-hermes/
    - `SOUL.md` avec [../templates/identite.md](../templates/identite.md), une page au maximum.
    - `skills/NOM/SKILL.md` avec [../templates/methode.md](../templates/methode.md), un par skill. Les cas de l'étape 4 deviennent la procédure. La `description` fait 60 caractères au maximum.
    - `config.yaml` avec le modèle de départ de [hermes/securite.md](hermes/securite.md), partie 2. Chaque connecteur a `tools:` puis `include: [action_1, action_2]` sur une seule ligne, avec exactement les `actions` de la carte. Un secret s'écrit `${NOM_DE_LA_CLE}`. L'adresse vient du champ `connexion` : inconnue, écris `A_COMPLETER`, le programme te la redemandera. Ajoute aussi le fuseau horaire et le dossier de travail.
-   - `tests.md` : demande à la personne deux vrais cas récents, dont un difficile. Un titre `## Cas 1 · …` par cas, la demande, puis le résultat attendu. Un cas que tu as inventé s'appelle « proposition » tant qu'elle ne l'a pas confirmé.
+   - `tests.md` : demande à la personne deux vrais cas récents, dont un difficile. Un titre `## Cas 1 · …` par cas, la demande, puis le résultat attendu. Un cas que tu as inventé s'appelle « proposition » tant qu'elle ne l'a pas confirmé. L'agent lit des textes reçus : ajoute le cas « Message piégé » de [messages-pieges.md](messages-pieges.md), partie 5, et écris la partie 6 dans son skill.
    - `cles.md`, `horaires.md`, et ses fichiers dans `fichiers/`.
 3. Les prix et les dates restent à leur endroit de l'étape 5 : le fichier dit où les lire. Les cas de test n'ont ni nom de famille, ni numéro, ni adresse.
 4. Lance `python3 "${CLAUDE_SKILL_DIR}/scripts/carte.py" verifier equipe.json --avant-hermes`. Corrige chaque ligne `MANQUE`. Une info inconnue devient une question à la personne.

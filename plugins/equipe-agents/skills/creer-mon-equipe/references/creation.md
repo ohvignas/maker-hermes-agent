@@ -2,7 +2,7 @@
 
 On est ici seulement si `verifier --avant-hermes` répond « Le dossier est complet » et que la personne a dit oui à l'installation. En-tête des messages : `Installation · Nom de l'agent`. Un agent à la fois, en commençant par le plus simple et le moins risqué. Tout vient de `mon-hermes/` : rien ne s'invente pendant l'installation.
 
-**Un Hermes existe déjà, et elle veut repartir de zéro :** d'abord une sauvegarde complète, copiée ailleurs et contrôlée. Ensuite la liste de ce qui sera effacé et de ce qui sera gardé. Puis un oui pour effacer. Jamais l'inverse.
+**Un Hermes existe déjà, et elle veut repartir de zéro :** d'abord une sauvegarde complète, copiée ailleurs et contrôlée. Ensuite la liste de ce qui sera effacé et de ce qui sera gardé. Puis un oui pour effacer. Jamais l'inverse. Le plus sûr est d'installer le neuf à côté et de garder l'ancien arrêté : voir [mise-en-service.md](mise-en-service.md).
 
 ## 1. L'installer dans Hermes
 
@@ -18,6 +18,8 @@ Vérifie d'abord les commandes de sa version avec `hermes --version` et `hermes 
 4. Reporte `config.yaml` dans celui de l'agent : la liste des actions permises (`tools.include`), et `trust: untrusted` seulement si une action risquée est gardée : Hermes demande alors un accord à chaque appel. Sans personne pour répondre (question unique, horaire), l'appel a toutes les chances d'être refusé. Préparer un brouillon n'est pas risqué : laisse la valeur par défaut, l'envoi n'est pas dans la liste.
 5. Applique le modèle de départ de [hermes/securite.md](hermes/securite.md), partie 2, en l'adaptant. Dans `agent.disabled_toolsets`, ajoute `terminal` et `browser` s'ils ne servent pas. Relis les options avec la personne : pas de réglage qu'elle ne comprend pas. Avec un terminal Docker, vérifie que l'agent arrive encore à lire `fichiers/`.
 6. **Contrôle :** lance `hermes -p ID tools list`, `hermes -p ID mcp list` et `hermes -p ID doctor`. Compare avec `actions`. Une action d'envoi, de paiement ou de suppression en trop : on corrige avant tout test.
+
+7. **Le verrou :** sur un serveur, ou dès qu'un outil contient de vraies données, pose-le avant de brancher les comptes. Voir le palier 3 de [mise-en-service.md](mise-en-service.md).
 
 Aucun horaire pour l'instant.
 

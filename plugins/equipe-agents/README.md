@@ -11,7 +11,9 @@ Tout commence par une réflexion : ce que tu veux, pourquoi, et des idées si tu
 5. **Les infos :** un seul endroit à jour pour chaque info
 6. **L'audit :** sécurité, serveur, infos, textes
 
-Puis tous les fichiers sont écrits dans `mon-hermes/`, sur ton ordinateur. Ensuite seulement, les agents sont installés dans Hermes, un par un, et testés sur de vrais cas.
+Puis tous les fichiers sont écrits dans `mon-hermes/`, sur ton ordinateur. Ensuite seulement, les agents sont installés dans Hermes, un par un, et testés sur de vrais cas. Enfin, la mise en service, par paliers : un verrou bloque les actions interdites, puis l'agent lit, prépare des brouillons et travaille à l'heure dite, avec ton oui.
+
+**Ton agent lit des e-mails ou des messages ?** Ils peuvent contenir un ordre caché pour lui. Le plugin le vérifie et te fait faire l'essai : [les messages piégés](skills/creer-mon-equipe/references/messages-pieges.md).
 
 ## Commencer
 

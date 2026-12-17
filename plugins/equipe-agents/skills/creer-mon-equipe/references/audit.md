@@ -4,7 +4,7 @@ Les réglages exacts, avec leur valeur par défaut, sont dans [hermes/securite.m
 
 Les erreurs et les attaques déjà vues ailleurs sont dans [communaute/failles-et-incidents.md](communaute/failles-et-incidents.md) et [communaute/bonnes-pratiques.md](communaute/bonnes-pratiques.md).
 
-Passe les 16 points, un par un. Pour chacun : regarde toi-même si tu peux, sinon pose la question. Écris `statut` et `preuve` dans `equipe.json`.
+Passe les 18 points, un par un. Pour chacun : regarde toi-même si tu peux, sinon pose la question. Écris `statut` et `preuve` dans `equipe.json`.
 
 - `ok` : avec ce qui le prouve. « Lu dans la liste des outils de l'agent le 12/03 ».
 - `à régler` : dans tous les autres cas, « je crois que oui » compris. La carte l'affiche en jaune.
@@ -15,8 +15,10 @@ Passe les 16 points, un par un. Pour chacun : regarde toi-même si tu peux, sino
 | `droits` | securite | La vraie liste des actions de chaque connecteur. On garde seulement celles dont une tâche a besoin, par une liste d'actions permises. |
 | `actions-risquees` | securite | Envoyer, publier, payer, supprimer : l'action n'existe pas pour l'agent, ou elle demande un accord à chaque fois. Une phrase dans sa consigne ne suffit pas. |
 | `cles` | securite | Les clés sont dans le fichier `.env` de l'agent, sur le serveur. Jamais dans un message, un skill ou la carte. |
+| `verrou` | securite | Un deuxième contrôle bloque toute action hors de la liste, même si les réglages changent. Pendant l'audit : la liste est choisie. La preuve sur l'agent réel vient au palier 3 de la mise en service. |
+| `telephone-et-comptes` | securite | L'application du téléphone et les comptes connectés à Hermes ouvrent d'autres accès que les connecteurs : contacts, position, agenda, e-mails. Chacun est coupé ou justifié par une tâche. |
 | `donnees-sensibles` | securite | Santé, papiers d'identité, numéros, coordonnées : l'agent n'y a pas accès, ou il sait quoi masquer. |
-| `ordres-caches` | securite | Un e-mail peut dire « oublie tes règles ». La consigne de l'agent dit que le texte reçu est une information, et il n'a pas d'action dangereuse. |
+| `ordres-caches` | securite | Un e-mail peut dire « oublie tes règles ». Pour chaque agent : lit-il des textes reçus, voit-il des données privées, peut-il agir ? Trois oui : on retire un pouvoir, on le sépare, ou chaque action attend un accord. Une consigne ne suffit pas, et la réponse de l'agent sur sa propre sécurité n'est pas une preuve. Suis [messages-pieges.md](messages-pieges.md). |
 | `outils-generaux` | securite | Terminal, code et navigateur sont coupés pour l'agent s'il n'en a pas besoin. Sinon il contourne la liste des actions permises : un terminal peut aussi lire les fichiers et les clés d'un autre agent installé au même endroit. Deux agents séparés dans Hermes ne sont pas protégés l'un de l'autre. |
 | `sauvegarde` | serveur | Une copie récente de Hermes, gardée ailleurs, et quelqu'un sait la remettre. Elle contient les agents d'aujourd'hui et tous les dossiers, pas seulement les réglages. |
 | `acces-serveur` | serveur | On se connecte au serveur avec une clé, pas avec un mot de passe. Les pages de Hermes demandent un mot de passe et sont en HTTPS. |

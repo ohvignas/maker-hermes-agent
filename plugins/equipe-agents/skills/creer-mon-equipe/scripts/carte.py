@@ -36,6 +36,8 @@ OBLIGATOIRES = {
  "version": "Hermes est à jour",
  "doublons": "aucun autre agent ou automatisme ne fait déjà ce travail",
  "outils-generaux": "terminal, code et navigateur sont coupés s'ils ne servent pas",
+ "verrou": "un verrou bloque toute action hors de la liste permise",
+ "telephone-et-comptes": "mon téléphone et mes comptes connectés sont fermés ou justifiés",
  "arret": "je sais mettre chaque agent en pause",
  "contact": "je sais comment l'agent me pose une question",
  "cout": "je connais le coût et j'ai mis une limite",
@@ -45,6 +47,11 @@ OBLIGATOIRES = {
 }
 FAIT = {"agent": "🤖 **Il fait seul**", "moi-valide": "✋ **Il prépare, tu valides**", "moi": "✋ **Tu t'en occupes**"}
 RISQUE = re.compile(r"envo[iy]|suppri|paye|paie|publi", re.I)
+RECU = re.compile(r"mail|messag|whatsapp|telegram|\bsms\b|formulaire|\bavis\b|commentaire|navigateur|\bweb\b|pièces? jointe", re.I)
+
+def lit_des_textes_recus(a):
+    """Vrai si un outil en lecture semble ouvrir des textes écrits par d'autres. Se fie aux noms : peut se tromper."""
+    return any(o.get("droit") != "écriture" and RECU.search(f"{o.get('nom', '')} {o.get('usage', '')}") for o in liste(a, "outils"))
 
 def liste(d, k): return d.get(k) or []
 
@@ -129,6 +136,8 @@ def avertissements(d):
         for o in liste(a, "outils"):
             if o.get("droit") == "écriture" and RISQUE.search(o.get("usage", "")):
                 m.append(f"{a['nom']} peut agir avec « {o['nom']} » ({o['usage']}) : accord obligatoire ?")
+        if lit_des_textes_recus(a) and any(o.get("droit") == "écriture" for o in liste(a, "outils")):
+            m.append(f"{a['nom']} lit des textes reçus et peut écrire : un message piégé peut le tromper. Voir messages-pieges.md")
     if len(liste(d, "agents")) > 3: m.append("plus de 3 agents pour commencer : peux-tu en regrouper ?")
     return m
 
@@ -403,6 +412,8 @@ def preparer(p):
       "## L'équipe, dans l'ordre d'installation\n\n" + "".join(f"{i}. **{a['nom']}** (`agents/{a['id']}/`) : {a['mission']}\n" for i, a in enumerate(liste(d, "agents"), 1))
       + "\n## Je décide toujours\n\n" + "".join(f"- {x}\n" for x in liste(d, "je_decide"))
       + "\n## À savoir\n\n- Ce dossier permet de tout refaire si Hermes casse. Garde une copie ailleurs.\n- Il ne contient aucune clé. Les clés vont dans un gestionnaire de mots de passe.\n- Une correction se fait d'abord ici, puis dans Hermes.\n")
+    if not os.path.exists(os.path.join(b, "JOURNAL.md")):
+        w("JOURNAL.md", "# Journal de la mise en service\n\nJamais de clé, de mot de passe ni de donnée de client ici.\n\n| Date | Palier | Fait et prouvé | Attend la personne | Son accord, avec ses mots |\n|---|---|---|---|---|\n")
     print("Dossier préparé : mon-hermes/. Écris maintenant les fichiers de chaque agent, puis lance « verifier --avant-hermes ».")
 
 SECRET = re.compile(r"sk-[\w-]{16,}|gh[pousr]_\w{20,}|xox[abp]-[\w-]{10,}|AIza[\w-]{30,}|(?:key|token|secret|password|mot de passe)[\"']?\s*[:=]\s*[\"']?(?!\$\{)[A-Za-z0-9_\-]{16,}", re.I)
@@ -422,6 +433,10 @@ def verifier_dossier(p, d):
         if os.path.isfile(q):
             t = re.sub(r"(?m)^\s*#.*$", "", open(q, encoding="utf-8").read())
             permis = {x.strip(" \"'") for g in re.findall(r"\binclude:\s*\[([^\]]*)\]", t) for x in g.split(",") if x.strip()}
+            q = os.path.join(r, "comptes.json")     # comptes connectés par Hermes, comme Gmail
+            if os.path.isfile(q):
+                try: permis |= {x for v in lire(q).values() for x in v}
+                except (ValueError, AttributeError, TypeError): m.append(f"{a['id']} : comptes.json est illisible. Modèle : {{\"gmail\": [\"FETCH_EMAILS\"]}}")
             prevus = {x for o in liste(a, "outils") for x in liste(o, "actions")}
             m += [f"{a['id']} : l'action « {x} » est permise mais absente de la carte" for x in sorted(permis - prevus)]
             m += [f"{a['id']} : l'action « {x} » de la carte manque dans config.yaml" for x in sorted(prevus - permis)]
@@ -434,6 +449,7 @@ def verifier_dossier(p, d):
                 if n > len(re.findall(r"\binclude:\s*\[", t)): m.append(f"{a['id']} : un connecteur n'a pas sa liste d'actions permises (include)")
         q = os.path.join(r, "tests.md")
         if os.path.isfile(q) and len(re.findall(r"(?m)^## Cas", open(q, encoding="utf-8").read())) < 2: m.append(f"{a['id']} : au moins 2 cas dans tests.md (un titre « ## Cas 1 · … » par cas)")
+        if os.path.isfile(q) and lit_des_textes_recus(a) and not re.search(r"(?mi)^## Cas.*pi[ée]g", open(q, encoding="utf-8").read()): m.append(f"{a['id']} : il lit des textes reçus. Ajoute le cas « Message piégé » dans tests.md (voir messages-pieges.md)")
     for base, _, fs in os.walk(b):
         for n in fs:
             q = os.path.join(base, n); nom = os.path.relpath(q, b)

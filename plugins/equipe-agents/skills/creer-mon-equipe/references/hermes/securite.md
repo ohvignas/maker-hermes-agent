@@ -223,7 +223,7 @@ Sources : https://hermesagent.com/docs/user-guide/security et https://hermesagen
 
 ## 9. Textes piégés (prompt injection)
 
-Un email ou une page web peut contenir un faux ordre. Aucun réglage ne supprime ce risque.
+Un email ou une page web peut contenir un faux ordre. Aucun réglage ne supprime ce risque. La méthode complète, les outils et l'essai : [../messages-pieges.md](../messages-pieges.md).
 
 | Clé | Défaut | Conseil PME | Pourquoi |
 |---|---|---|---|
@@ -254,6 +254,7 @@ Source : https://hermesagent.com/docs/user-guide/security
 - Les skills installés depuis le Hub, GitHub ou une adresse web sont analysés.
 - Un verdict `dangerous` ne se contourne pas avec `--force`.
 - Un plugin a **tous les droits** de Hermes. N'installez que le nécessaire.
+- **Un hook pas encore accepté est sauté, et l'outil s'exécute**, même avec `fail_closed: true` (vu en v1.0.5). Le verrou prêt à poser : [verrou.md](verrou.md).
 - Les dossiers dans `~/.hermes/hooks/` se chargent sans nouvel accord. Surveillez-les.
 
 ```bash

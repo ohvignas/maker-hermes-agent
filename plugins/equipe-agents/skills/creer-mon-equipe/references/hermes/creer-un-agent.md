@@ -289,6 +289,7 @@ Source : https://hermesagent.com/docs/user-guide/features/cron
 | `origin` | La conversation où la tâche a été créée |
 | `telegram`, `discord`, `slack`, `email` | Canal principal du service |
 | `telegram:<chat_id>` | Une conversation précise |
+| `push` | Notification sur l'application du téléphone, une fois reliée (vu en v1.0.5) |
 | `inbox` | Boîte de réception de l'application |
 | `all` | Tous les canaux reliés |
 

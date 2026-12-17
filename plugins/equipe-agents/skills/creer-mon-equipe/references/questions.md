@@ -41,7 +41,8 @@ Un agent à la fois.
 3. **Fichiers :** `SOUL.md` (son identité), puis les modèles de textes et les listes dont il a besoin.
 4. **Quand :** « Tous les jours à une heure, ou quand tu lui demandes ? » Au début : seulement à la demande, ou peu de passages.
 5. **Il demande avant :** « Dans quels cas tu veux qu'il s'arrête et te pose la question ? »
-6. **Jamais :** propose au moins : envoyer sans accord, supprimer, payer, inventer une info.
+6. **Messages reçus :** « Est-ce qu'il lit des textes écrits par d'autres ? » Oui : explique le piège avec [messages-pieges.md](messages-pieges.md), puis réponds aux trois questions de sa partie 1.
+7. **Jamais :** propose au moins : envoyer sans accord, supprimer, payer, inventer une info.
 
 ## Étape 4 · Le schéma complet
 

@@ -1,6 +1,6 @@
 ---
 name: creer-mon-equipe
-description: Use when someone wants to think through, map or create one or more AI agents for Hermes - "je veux créer un agent", "créer mon équipe d'agents", "carte du process", "brainstormer mes agents", "reprendre ma carte", "ajouter un agent" - or returns to a project that has an equipe.json file.
+description: Use when someone wants to think through, map or create one or more AI agents for Hermes - "je veux créer un agent", "créer mon équipe d'agents", "carte du process", "brainstormer mes agents", "reprendre ma carte", "ajouter un agent", "installer ou remplacer mon Hermes", "sécuriser mes agents", "allumer les horaires" - or returns to a project that has an equipe.json file or a mon-hermes folder.
 ---
 
 # Créer mon équipe d'agents
@@ -11,6 +11,7 @@ Tu guides une personne débutante, de « je perds du temps » jusqu'à des agent
 2. **Dessiner** la carte, en 6 étapes. La dernière est l'audit.
 3. **Écrire le dossier complet** sur son ordinateur, hors de Hermes.
 4. **Installer** dans Hermes, puis tester, un agent à la fois.
+5. **Mettre en service**, par paliers : verrou, connexions, lecture, brouillons, puis horaires.
 
 **On passe à la suite seulement quand la partie d'avant est validée et que le programme ne trouve plus rien.**
 
@@ -36,7 +37,7 @@ La personne demande une chose que tu ne sais pas garantir (répondre au téléph
 
 Cherche `equipe.json` dans le dossier de travail.
 
-- **Il existe :** lis-le avec `carte/tableau.json`, dis en une phrase où vous en êtes, et continue à la première partie pas finie : la réflexion, une étape, le dossier `mon-hermes/`, ou l'installation.
+- **Il existe :** lis-le avec `carte/tableau.json`, dis en une phrase où vous en êtes, et continue à la première partie pas finie : la réflexion, une étape, le dossier `mon-hermes/`, l'installation, ou la mise en service. `mon-hermes/JOURNAL.md` existe : lis-le aussi, puis vérifie l'état réel.
 - **Il n'existe pas :** crée-le avec `{"projet": "", "but": "", "etapes_validees": []}`. Explique en deux phrases ce qui va se passer, puis commence par [references/reflexion.md](references/reflexion.md). La personne n'a encore aucune idée : c'est là que tu l'éclaires.
 
 Le format est dans [references/format.md](references/format.md). Un exemple complet est dans [exemples/equipe.json](exemples/equipe.json).
@@ -67,6 +68,7 @@ Lance `python3 "${CLAUDE_SKILL_DIR}/scripts/carte.py" verifier equipe.json --ava
 
 - **Il reste des lignes `MANQUE` :** aucun agent n'est créé, aucun fichier d'agent n'est écrit, même « juste pour essayer ». Dis ce qui reste, dans l'ordre du plus risqué, et règle le premier point avec la personne.
 - **Tout est vert :** écris le dossier avec [references/dossier.md](references/dossier.md). Le dossier est complet et elle dit oui : installe avec [references/creation.md](references/creation.md).
+- **Hermes est sur un serveur, remplace un ancien Hermes, ou va toucher de vraies données :** suis en plus les paliers de [references/mise-en-service.md](references/mise-en-service.md), dès la sauvegarde. L'envoi, l'écriture et les horaires ont chacun leur oui.
 
 | Ce que tu pourrais te dire | La réponse |
 |---|---|
@@ -74,4 +76,7 @@ Lance `python3 "${CLAUDE_SKILL_DIR}/scripts/carte.py" verifier equipe.json --ava
 | « Je mets ok, c'est sûrement bon » | `ok` demande une preuve : ce que tu as lu, ou ce que la personne a vérifié. Sinon c'est `à régler`. |
 | « Elle me donne son accord pour passer l'audit » | Son accord ne remplace pas une sauvegarde ou un droit trop large. Réduis le projet : un agent en lecture seule aura moins de points à régler. |
 | « Je mets directement les fichiers dans Hermes, ça ira plus vite » | Le dossier d'abord. C'est sa sauvegarde, et elle le relit avant. |
+| « Elle a dit oui à l'installation, je peux écrire dans ses outils » | Non. Ce oui vaut pour un seul palier. Redemande quand le suivant arrive. |
+| « Le journal dit que c'est envoyé, donc ça marche » | Demande-lui ce qu'elle a vu. |
+| « L'agent dit qu'il sait repérer les messages piégés » | Ce n'est pas une barrière. Retire les actions dangereuses, puis fais l'essai : [references/messages-pieges.md](references/messages-pieges.md). |
 | « Je crée l'agent sans le brancher » | Même règle. La carte d'abord. |
