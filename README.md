@@ -4,12 +4,13 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Claude_Code-plugin-D97757" alt="Plugin Claude Code">
+  <img src="https://img.shields.io/badge/Codex-compatible-10a37f" alt="Compatible Codex">
   <img src="https://img.shields.io/badge/Hermes-v1.0.5-7c5cff" alt="Hermes v1.0.5">
   <img src="https://img.shields.io/badge/gratuit-open_source-blue" alt="Gratuit et open source">
   <img src="https://img.shields.io/badge/sans_code-débutant-ff2d8a" alt="Pour débutants, sans code">
 </p>
 
-<p align="center"><b>Tu dis ce qui te prend du temps. Claude crée ton équipe d'agents IA, la sécurise et la met en service.</b><br>
+<p align="center"><b>Tu dis ce qui te prend du temps. L'IA crée ton équipe d'agents, la sécurise et la met en service.</b><br>
 Pas de code à écrire. Rien ne part sans ton oui.</p>
 
 ---
@@ -20,27 +21,45 @@ Un **agent IA**, c'est un assistant qui travaille seul sur une tâche précise :
 
 **Hermes** est le programme qui fait tourner ces agents (créé par Nous Research). Il est puissant, mais le régler seul est difficile et risqué.
 
-**Ce plugin** te guide de A à Z dans Claude Code : tu réponds à des questions simples, Claude dessine la carte de ton équipe, vérifie la sécurité, puis crée tes agents un par un et les teste avec toi.
+**Cet outil** te guide de A à Z dans Claude Code ou Codex : tu réponds à des questions simples, l'IA dessine la carte de ton équipe, vérifie la sécurité, puis crée tes agents un par un et les teste avec toi.
 
 ---
 
 ## 🚀 Installer en 1 prompt
 
-Dans Claude Code, colle :
+Ouvre **Claude Code** ou **Codex**, colle ce texte, et laisse faire :
+
+```text
+Installe pour moi l'outil « maker-hermes-agent », qui aide à créer une équipe d'agents IA avec Hermes. Fais tout toi-même, sans me demander de taper de commande :
+
+1. Vérifie que git et python3 sont installés. S'il en manque un, dis-moi en une phrase simple comment l'installer, puis arrête-toi.
+2. Télécharge le projet public : git clone https://github.com/ohvignas/maker-hermes-agent ~/maker-hermes-agent (s'il existe déjà : git -C ~/maker-hermes-agent pull).
+3. Installe le skill « creer-mon-equipe » en copiant le dossier ~/maker-hermes-agent/plugins/equipe-agents/skills/creer-mon-equipe :
+   - si tu es Claude Code : dans ~/.claude/skills/
+   - si tu es Codex : dans ~/.agents/skills/ et dans ~/.codex/skills/
+4. Vérifie que le fichier SKILL.md est bien dans le dossier copié, et dis-moi où il est.
+5. Lis ce SKILL.md en entier et suis-le. Commence tout de suite par sa première étape : aide-moi à créer mon équipe d'agents, une question à la fois, en mots simples.
+
+Règles : ne me demande jamais de clé ni de mot de passe dans la conversation, et ne crée aucun agent avant que l'audit de sécurité soit bon.
+```
+
+Tu as déjà un Hermes ? Remplace la fin de l'étape 5 par : « aide-moi à remplacer et sécuriser mon Hermes ».
+
+<details>
+<summary>Autre façon, dans Claude Code seulement : le plugin</summary>
 
 ```
-/plugin install equipe-agents --marketplace ohvignas/maker-hermes-agent
+/plugin marketplace add ohvignas/maker-hermes-agent
 ```
 
-Puis écris simplement :
-
 ```
-Aide-moi à créer mon équipe d'agents
+/plugin install equipe-agents@maker-hermes-agent
 ```
 
-Tu as déjà un Hermes ? Écris plutôt : « Aide-moi à remplacer et sécuriser mon Hermes ».
+Puis écris : « Aide-moi à créer mon équipe d'agents ».
+</details>
 
-<sub>Il faut une version récente de Claude Code et Python 3. La carte s'ouvre comme un tableau blanc claude.ai, ou comme une page web sur ton ordinateur.</sub>
+<sub>Il faut Claude Code ou Codex, git et Python 3. Dans Claude Code, la carte peut s'ouvrir comme un tableau blanc claude.ai ; partout, elle s'ouvre comme une page web sur ton ordinateur.</sub>
 
 ---
 

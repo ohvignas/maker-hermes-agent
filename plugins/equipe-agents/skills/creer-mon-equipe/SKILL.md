@@ -33,6 +33,13 @@ Pas de vraie donnée de client dans la carte, ni de clé, ni de mot de passe. Un
 
 La personne demande une chose que tu ne sais pas garantir (répondre au téléphone, lire ses SMS), ou un point reste sans réponse : dis-le franchement, propose de commencer par une partie qui marche, et note le point dans `a_voir`. `bloque: true` s'il faut la réponse avant de créer, `false` si c'est une idée pour plus tard. Rien ne se perd, et vous avancez.
 
+## Dans Codex ou un autre agent
+
+Ce skill marche aussi hors de Claude Code.
+- `${CLAUDE_SKILL_DIR}` est vide : remplace-le par le dossier qui contient ce `SKILL.md` (par exemple `~/.agents/skills/creer-mon-equipe`).
+- Pas d'outils de tableau claude.ai : la carte s'affiche avec `carte/carte.html` (voir « Pas de tableau disponible » dans `references/dessiner.md`).
+- Pas d'outil pour poser une question avec des boutons : pose-la dans le message, avec les choix numérotés.
+
 ## Démarrer ou reprendre
 
 Cherche `equipe.json` dans le dossier de travail.
