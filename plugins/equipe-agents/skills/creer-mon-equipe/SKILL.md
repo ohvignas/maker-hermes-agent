@@ -69,6 +69,7 @@ Lance `python3 "${CLAUDE_SKILL_DIR}/scripts/carte.py" verifier equipe.json --ava
 - **Il reste des lignes `MANQUE` :** aucun agent n'est créé, aucun fichier d'agent n'est écrit, même « juste pour essayer ». Dis ce qui reste, dans l'ordre du plus risqué, et règle le premier point avec la personne.
 - **Tout est vert :** écris le dossier avec [references/dossier.md](references/dossier.md). Le dossier est complet et elle dit oui : installe avec [references/creation.md](references/creation.md).
 - **Hermes est sur un serveur, remplace un ancien Hermes, ou va toucher de vraies données :** suis en plus les paliers de [references/mise-en-service.md](references/mise-en-service.md), dès la sauvegarde. L'envoi, l'écriture et les horaires ont chacun leur oui.
+- **Un agent tourne déjà et on change une règle, un droit ou un skill :** suis [references/faire-evoluer.md](references/faire-evoluer.md). La plupart des « il ne fait pas ce que j'ai changé » viennent d'une conversation ouverte avant le changement, ou d'une règle oubliée à un autre endroit.
 
 | Ce que tu pourrais te dire | La réponse |
 |---|---|
@@ -80,3 +81,6 @@ Lance `python3 "${CLAUDE_SKILL_DIR}/scripts/carte.py" verifier equipe.json --ava
 | « Le journal dit que c'est envoyé, donc ça marche » | Demande-lui ce qu'elle a vu. |
 | « L'agent dit qu'il sait repérer les messages piégés » | Ce n'est pas une barrière. Retire les actions dangereuses, puis fais l'essai : [references/messages-pieges.md](references/messages-pieges.md). |
 | « Je crée l'agent sans le brancher » | Même règle. La carte d'abord. |
+| « J'ai changé la règle et redémarré, c'est bon » | La conversation ouverte garde l'ancienne. Cherche la règle partout, puis teste une conversation neuve : [references/faire-evoluer.md](references/faire-evoluer.md). |
+| « J'ai ajouté l'outil dans la config » | Il faut aussi l'ajouter au verrou, puis prouver qu'il passe. |
+| « Il n'utilise pas son skill » | Regarde d'abord son historique. S'il l'ouvre, c'est le skill qu'il faut corriger. |
